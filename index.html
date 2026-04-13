@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#c4946a">
+  <meta name="description" content="Bean & Byte Roastery — Fresh-roasted coffee, ordered your way.">
+
+  <!-- PWA -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bean & Byte">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-512.png">
+
+  <title>Bean & Byte Roastery</title>
+
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Offline banner -->
+  <div id="offline-banner" class="offline-banner" role="alert">
+    You're offline — browsing cached menu
+  </div>
+
+  <div class="app-root">
+    <!-- ======== Header ======== -->
+    <header class="brand-header">
+      <h1>Bean <span class="amp">&amp;</span> Byte</h1>
+      <p class="tagline">Micro-Roastery &bull; Est. 2026</p>
+      <div class="brand-divider"></div>
+    </header>
+
+    <!-- ======== Install Prompt ======== -->
+    <div id="install-banner" class="install-banner" role="banner">
+      <p>Install for quick ordering</p>
+      <button id="install-btn" class="btn-sm btn-ghost">Install</button>
+    </div>
+
+    <!-- ======== Auth Section ======== -->
+    <div id="auth-section" class="auth-section">
+      <!-- Sign-in form (visible when logged out) -->
+      <form id="auth-form" class="auth-row" autocomplete="on">
+        <input
+          id="auth-email"
+          type="email"
+          name="email"
+          placeholder="your@email.com"
+          required
+          autocomplete="email"
+        >
+        <button id="auth-submit" type="submit" class="btn-sm btn-ghost">Sign In</button>
+      </form>
+
+      <!-- User bar (visible when logged in) -->
+      <div id="user-bar" class="auth-user-bar" style="display:none">
+        <span id="user-email" class="auth-user-email"></span>
+        <button id="sign-out-btn" class="btn-sm btn-ghost">Sign Out</button>
+      </div>
+    </div>
+
+    <!-- ======== Nav Tabs ======== -->
+    <nav style="display:flex; gap:0; margin:0 1.5rem 0.5rem; border-bottom:1px solid rgba(196,148,106,0.1);">
+      <button
+        id="nav-menu"
+        class="nav-tab active"
+        style="flex:1; background:none; border:none; padding:0.5rem; font-family:var(--font-body); font-size:0.75rem; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--bb-crema); cursor:pointer; border-bottom:2px solid var(--bb-crema); transition:all 200ms;"
+      >Menu</button>
+      <button
+        id="nav-history"
+        class="nav-tab"
+        style="flex:1; background:none; border:none; padding:0.5rem; font-family:var(--font-body); font-size:0.75rem; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--bb-crema); opacity:0.4; cursor:pointer; border-bottom:2px solid transparent; transition:all 200ms; display:none;"
+      >Orders</button>
+    </nav>
+
+    <!-- ======== View: Menu ======== -->
+    <main id="view-menu" class="view active" aria-label="Coffee menu">
+      <h2 class="section-header">Today's Menu</h2>
+      <p id="menu-loading" style="display:none; text-align:center; padding:2rem; color:var(--bb-crema); opacity:0.5; font-size:0.85rem;">
+        Loading menu...
+      </p>
+      <div id="menu-grid" style="display:flex; flex-direction:column; gap:0.4rem; padding:0 1.5rem;" role="list">
+        <!-- Rendered by app.js -->
+      </div>
+    </main>
+
+    <!-- ======== View: Order History ======== -->
+    <section id="view-history" class="view" aria-label="Order history">
+      <h2 class="section-header">Your Orders</h2>
+      <div id="history-list" class="order-history-section">
+        <!-- Rendered by app.js -->
+      </div>
+      <p id="history-empty" style="display:none; text-align:center; padding:2rem; color:var(--bb-crema); opacity:0.4; font-size:0.85rem; font-style:italic;">
+        No orders yet — grab a coffee!
+      </p>
+    </section>
+
+    <!-- ======== Order Footer ======== -->
+    <footer id="order-footer" class="order-footer">
+      <div class="order-summary-row" style="display:none">
+        <span class="order-total-label">Order Total</span>
+        <span id="order-total" class="order-total-value"></span>
+      </div>
+      <button id="checkout-btn" class="btn-primary" disabled>
+        <span id="item-count" class="btn-text">Select Items to Order</span>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- App (ES module — talks to Rust server API) -->
+  <script type="module" src="/app.js"></script>
+
+  <!-- Nav tab active state (inline, tiny) -->
+  <script>
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach(t => {
+          t.style.borderBottomColor = 'transparent';
+          t.style.opacity = '0.4';
+          t.classList.remove('active');
+        });
+        tab.style.borderBottomColor = 'var(--bb-crema)';
+        tab.style.opacity = '1';
+        tab.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
