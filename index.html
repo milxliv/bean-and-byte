@@ -2,133 +2,572 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#c4946a">
-  <meta name="description" content="Bean & Byte Roastery — Fresh-roasted coffee, ordered your way.">
-
-  <!-- PWA -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Bean & Byte">
-  <link rel="manifest" href="/manifest.json">
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-  <link rel="apple-touch-icon" href="/icon-512.png">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a1612">
+  <meta name="description" content="Bean & Byte Roastery — Precision-roasted micro-lot coffee with seamless digital ordering. Fort Myers, FL.">
   <title>Bean & Byte Roastery</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-  <link rel="stylesheet" href="/styles.css">
+    :root {
+      --espresso:    #0f0d0a;
+      --dark-roast:  #1a1612;
+      --medium:      #2e241c;
+      --crema:       #c4946a;
+      --crema-light: #d4a97e;
+      --latte:       #e8d5c0;
+      --steam:       #faf8f5;
+      --accent:      #d4804e;
+      --green:       #6b9e74;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+      --font-mono:    'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--dark-roast);
+      color: var(--steam);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    /* Grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ---- Hero ---- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 4rem 1.5rem;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(196,148,106,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--crema);
+      opacity: 0.7;
+      border: 1px solid rgba(196,148,106,0.2);
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h1 .amp {
+      color: var(--crema);
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--crema);
+      opacity: 0.6;
+      font-weight: 400;
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      background: var(--crema);
+      color: var(--espresso);
+      border: none;
+      border-radius: 100px;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 250ms ease;
+    }
+
+    .hero-cta:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(196,148,106,0.2);
+    }
+
+    .hero-cta svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--crema);
+      opacity: 0.3;
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.6; }
+    }
+
+    /* ---- Sections ---- */
+    section { padding: 5rem 0; }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--crema);
+      opacity: 0.5;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 4vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      color: var(--latte);
+      opacity: 0.7;
+      max-width: 540px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* ---- Feature Grid ---- */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+
+    .feature-card {
+      background: rgba(196,148,106,0.04);
+      border: 1px solid rgba(196,148,106,0.08);
+      border-radius: 14px;
+      padding: 1.75rem;
+      transition: all 300ms ease;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(196,148,106,0.2);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(196,148,106,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    .feature-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+      font-size: 0.82rem;
+      color: var(--latte);
+      opacity: 0.65;
+      line-height: 1.6;
+    }
+
+    /* ---- Menu Preview ---- */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+    }
+
+    .menu-card {
+      background: var(--medium);
+      border: 1px solid rgba(196,148,106,0.08);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 250ms ease;
+    }
+
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--crema);
+      opacity: 0;
+      transition: opacity 250ms;
+    }
+
+    .menu-card:hover {
+      border-color: rgba(196,148,106,0.2);
+    }
+
+    .menu-card:hover::before {
+      opacity: 1;
+    }
+
+    .menu-card h4 {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .menu-card p {
+      font-size: 0.75rem;
+      color: var(--crema);
+      opacity: 0.55;
+      line-height: 1.5;
+    }
+
+    /* ---- Process Steps ---- */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: var(--crema);
+      opacity: 0.4;
+      margin-bottom: 0.75rem;
+    }
+
+    .step h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .step p {
+      font-size: 0.8rem;
+      color: var(--latte);
+      opacity: 0.6;
+      line-height: 1.6;
+    }
+
+    /* ---- Tech Stack ---- */
+    .tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      padding: 0.4rem 0.9rem;
+      border-radius: 100px;
+      border: 1px solid rgba(196,148,106,0.15);
+      color: var(--crema);
+      opacity: 0.6;
+    }
+
+    /* ---- Divider ---- */
+    .divider {
+      width: 40px;
+      height: 1.5px;
+      background: var(--crema);
+      opacity: 0.2;
+      margin: 0 auto;
+    }
+
+    /* ---- Footer ---- */
+    footer {
+      padding: 3rem 0;
+      text-align: center;
+      border-top: 1px solid rgba(196,148,106,0.08);
+    }
+
+    footer .logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    footer .logo .amp {
+      color: var(--crema);
+      font-style: italic;
+    }
+
+    footer p {
+      font-size: 0.72rem;
+      color: var(--crema);
+      opacity: 0.35;
+      letter-spacing: 0.05em;
+    }
+
+    footer .contact {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--crema);
+      opacity: 0.5;
+    }
+
+    footer .contact a {
+      color: var(--crema);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(196,148,106,0.3);
+      transition: opacity 200ms;
+    }
+
+    footer .contact a:hover { opacity: 1; }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 600px) {
+      .features { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr; }
+      section { padding: 3rem 0; }
+    }
+  </style>
 </head>
 <body>
-  <!-- Offline banner -->
-  <div id="offline-banner" class="offline-banner" role="alert">
-    You're offline — browsing cached menu
+
+  <!-- Hero -->
+  <div class="hero">
+    <span class="hero-badge">Micro-Roastery &middot; Fort Myers, FL &middot; Est. 2026</span>
+    <h1>Bean <span class="amp">&amp;</span> Byte</h1>
+    <p class="hero-sub">Precision-roasted coffee meets seamless digital ordering. Small batches, zero friction.</p>
+    <a href="#menu" class="hero-cta">
+      Our Menu
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+    </a>
+    <span class="scroll-hint">Scroll</span>
   </div>
 
-  <div class="app-root">
-    <!-- ======== Header ======== -->
-    <header class="brand-header">
-      <h1>Bean <span class="amp">&amp;</span> Byte</h1>
-      <p class="tagline">Micro-Roastery &bull; Est. 2026</p>
-      <div class="brand-divider"></div>
-    </header>
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <span class="section-label">// about</span>
+      <h2 class="section-title">Coffee, Engineered</h2>
+      <p class="section-desc">
+        Bean &amp; Byte is a micro-roastery built on the belief that great coffee
+        should be both exceptional and effortless. We source single-origin beans,
+        roast in small batches, and deliver through a modern PWA ordering
+        experience &mdash; no app store required.
+      </p>
 
-    <!-- ======== Install Prompt ======== -->
-    <div id="install-banner" class="install-banner" role="banner">
-      <p>Install for quick ordering</p>
-      <button id="install-btn" class="btn-sm btn-ghost">Install</button>
-    </div>
-
-    <!-- ======== Auth Section ======== -->
-    <div id="auth-section" class="auth-section">
-      <!-- Sign-in form (visible when logged out) -->
-      <form id="auth-form" class="auth-row" autocomplete="on">
-        <input
-          id="auth-email"
-          type="email"
-          name="email"
-          placeholder="your@email.com"
-          required
-          autocomplete="email"
-        >
-        <button id="auth-submit" type="submit" class="btn-sm btn-ghost">Sign In</button>
-      </form>
-
-      <!-- User bar (visible when logged in) -->
-      <div id="user-bar" class="auth-user-bar" style="display:none">
-        <span id="user-email" class="auth-user-email"></span>
-        <button id="sign-out-btn" class="btn-sm btn-ghost">Sign Out</button>
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">&#9752;</div>
+          <h3>Single Origin</h3>
+          <p>Direct-sourced beans from sustainable farms. Every bag is traceable to the lot it came from.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#9881;</div>
+          <h3>Small Batch</h3>
+          <p>Roasted to order in micro-lots. Peak freshness, no warehouse sitting, no stale shelves.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#9889;</div>
+          <h3>Offline-First PWA</h3>
+          <p>Install on your phone, browse the menu offline, cart syncs when you're back online. Works everywhere.</p>
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- ======== Nav Tabs ======== -->
-    <nav style="display:flex; gap:0; margin:0 1.5rem 0.5rem; border-bottom:1px solid rgba(196,148,106,0.1);">
-      <button
-        id="nav-menu"
-        class="nav-tab active"
-        style="flex:1; background:none; border:none; padding:0.5rem; font-family:var(--font-body); font-size:0.75rem; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--bb-crema); cursor:pointer; border-bottom:2px solid var(--bb-crema); transition:all 200ms;"
-      >Menu</button>
-      <button
-        id="nav-history"
-        class="nav-tab"
-        style="flex:1; background:none; border:none; padding:0.5rem; font-family:var(--font-body); font-size:0.75rem; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--bb-crema); opacity:0.4; cursor:pointer; border-bottom:2px solid transparent; transition:all 200ms; display:none;"
-      >Orders</button>
-    </nav>
+  <div class="divider"></div>
 
-    <!-- ======== View: Menu ======== -->
-    <main id="view-menu" class="view active" aria-label="Coffee menu">
-      <h2 class="section-header">Today's Menu</h2>
-      <p id="menu-loading" style="display:none; text-align:center; padding:2rem; color:var(--bb-crema); opacity:0.5; font-size:0.85rem;">
-        Loading menu...
+  <!-- Menu -->
+  <section id="menu">
+    <div class="container">
+      <span class="section-label">// menu</span>
+      <h2 class="section-title">Today's Offerings</h2>
+      <p class="section-desc">
+        Our rotating menu features house-roasted espresso drinks, seasonal pour overs, and specialty beverages.
       </p>
-      <div id="menu-grid" style="display:flex; flex-direction:column; gap:0.4rem; padding:0 1.5rem;" role="list">
-        <!-- Rendered by app.js -->
-      </div>
-    </main>
 
-    <!-- ======== View: Order History ======== -->
-    <section id="view-history" class="view" aria-label="Order history">
-      <h2 class="section-header">Your Orders</h2>
-      <div id="history-list" class="order-history-section">
-        <!-- Rendered by app.js -->
+      <div class="menu-grid">
+        <div class="menu-card">
+          <h4>Espresso</h4>
+          <p>Bold double shot, dark roast</p>
+        </div>
+        <div class="menu-card">
+          <h4>Cortado</h4>
+          <p>Equal parts espresso &amp; steamed milk</p>
+        </div>
+        <div class="menu-card">
+          <h4>Single Origin Pour Over</h4>
+          <p>Rotating seasonal lot</p>
+        </div>
+        <div class="menu-card">
+          <h4>Oat Milk Latte</h4>
+          <p>House-made oat milk, smooth finish</p>
+        </div>
+        <div class="menu-card">
+          <h4>Cold Brew</h4>
+          <p>18-hour steeped, served on tap</p>
+        </div>
+        <div class="menu-card">
+          <h4>Dark Mocha</h4>
+          <p>Valrhona chocolate, double shot</p>
+        </div>
+        <div class="menu-card">
+          <h4>Ceremonial Matcha</h4>
+          <p>Stone-ground Uji matcha, oat milk</p>
+        </div>
+        <div class="menu-card">
+          <h4>Batch Brew</h4>
+          <p>Today's roast, brewed fresh hourly</p>
+        </div>
       </div>
-      <p id="history-empty" style="display:none; text-align:center; padding:2rem; color:var(--bb-crema); opacity:0.4; font-size:0.85rem; font-style:italic;">
-        No orders yet — grab a coffee!
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- How It Works -->
+  <section>
+    <div class="container">
+      <span class="section-label">// how it works</span>
+      <h2 class="section-title">Order in Seconds</h2>
+      <p class="section-desc">
+        No app download. No account required to browse. Just open, order, pay, and pick up.
       </p>
-    </section>
 
-    <!-- ======== Order Footer ======== -->
-    <footer id="order-footer" class="order-footer">
-      <div class="order-summary-row" style="display:none">
-        <span class="order-total-label">Order Total</span>
-        <span id="order-total" class="order-total-value"></span>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>Browse</h3>
+          <p>Open the menu on any device. Works offline once installed as a PWA.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>Order</h3>
+          <p>Tap to add items, build your cart. Your selections persist even if you close the app.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>Pay</h3>
+          <p>Secure checkout powered by Stripe. All major cards and digital wallets accepted.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <h3>Pick Up</h3>
+          <p>Your order is confirmed in real time. Grab it fresh, no line.</p>
+        </div>
       </div>
-      <button id="checkout-btn" class="btn-primary" disabled>
-        <span id="item-count" class="btn-text">Select Items to Order</span>
-        <span class="spinner" aria-hidden="true"></span>
-      </button>
-    </footer>
-  </div>
+    </div>
+  </section>
 
-  <!-- Toast container -->
-  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <div class="divider"></div>
 
-  <!-- App (ES module — talks to Rust server API) -->
-  <script type="module" src="/app.js"></script>
+  <!-- Tech -->
+  <section>
+    <div class="container">
+      <span class="section-label">// the stack</span>
+      <h2 class="section-title">Built Right</h2>
+      <p class="section-desc">
+        Zero npm dependencies. Vanilla JS frontend, Rust backend, Stripe for payments,
+        Supabase for auth and data. Fast, secure, no bloat.
+      </p>
+      <div class="tech-pills">
+        <span class="pill">Rust</span>
+        <span class="pill">Vanilla JS</span>
+        <span class="pill">Stripe Checkout</span>
+        <span class="pill">Supabase Auth</span>
+        <span class="pill">Service Worker</span>
+        <span class="pill">IndexedDB</span>
+        <span class="pill">PWA</span>
+      </div>
+    </div>
+  </section>
 
-  <!-- Nav tab active state (inline, tiny) -->
-  <script>
-    document.querySelectorAll('.nav-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.nav-tab').forEach(t => {
-          t.style.borderBottomColor = 'transparent';
-          t.style.opacity = '0.4';
-          t.classList.remove('active');
-        });
-        tab.style.borderBottomColor = 'var(--bb-crema)';
-        tab.style.opacity = '1';
-        tab.classList.add('active');
-      });
-    });
-  </script>
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="logo">Bean <span class="amp">&amp;</span> Byte</div>
+      <p>Micro-Roastery &bull; Fort Myers, FL</p>
+      <div class="contact">
+        <a href="mailto:hello@beanandbyte.com">hello@beanandbyte.com</a>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
